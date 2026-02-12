@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentinstag Frage</title>
+  <style>
+    :root {
+      font-family: Arial, Helvetica, sans-serif;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(160deg, #ffe8f0, #fff6d8);
+      overflow: hidden;
+      position: relative;
+    }
+
+    #emojiBackground {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .emoji {
+      position: absolute;
+      user-select: none;
+      opacity: 0.55;
+      animation: float 6s ease-in-out infinite;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(3deg);
+      }
+    }
+
+    main {
+      width: min(700px, 90vw);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 2rem;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      backdrop-filter: blur(2px);
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 2rem;
+      font-size: clamp(1.4rem, 4vw, 2.3rem);
+      color: #7c1f57;
+    }
+
+    .button-area {
+      position: relative;
+      min-height: 170px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      padding: 0.85rem 2rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, left 0.45s ease, top 0.45s ease;
+      position: absolute;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    #yesBtn {
+      background: #20b14b;
+      left: calc(50% - 150px);
+      top: 40px;
+    }
+
+    #noBtn {
+      background: #d73636;
+      left: calc(50% + 20px);
+      top: 40px;
+    }
+
+    #gif {
+      width: min(420px, 80vw);
+      border-radius: 0.9rem;
+      margin-top: 1rem;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    #gif.visible {
+      display: inline-block;
+      animation: pop 0.35s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="emojiBackground" aria-hidden="true"></div>
+
+  <main>
+    <h1>Sina Vehmeier Willst du mein Valentinstagsschatz sein?</h1>
+    <div class="button-area" id="buttonArea">
+      <button id="yesBtn" type="button">Ja</button>
+      <button id="noBtn" type="button">Nein</button>
+    </div>
+    <img
+      id="gif"
+      src="https://media.giphy.com/media/VGsT1jzgSQM5a/giphy.gif"
+      alt="Freudig tanzendes GIF"
+    />
+  </main>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const buttonArea = document.getElementById('buttonArea');
+    const gif = document.getElementById('gif');
+    const emojiBackground = document.getElementById('emojiBackground');
+
+    const symbols = ['🍒', '❤️'];
+    const amount = 70;
+
+    for (let i = 0; i < amount; i += 1) {
+      const symbol = document.createElement('span');
+      symbol.className = 'emoji';
+      symbol.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      symbol.style.left = `${Math.random() * 100}vw`;
+      symbol.style.top = `${Math.random() * 100}vh`;
+      symbol.style.fontSize = `${18 + Math.random() * 24}px`;
+      symbol.style.animationDuration = `${4 + Math.random() * 6}s`;
+      symbol.style.animationDelay = `${Math.random() * 2}s`;
+      emojiBackground.appendChild(symbol);
+    }
+
+    yesBtn.addEventListener('click', () => {
+      gif.classList.add('visible');
+    });
+
+    noBtn.addEventListener('click', () => {
+      const areaRect = buttonArea.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = areaRect.width - btnRect.width;
+      const maxY = areaRect.height - btnRect.height;
+
+      const nextX = Math.max(0, Math.random() * maxX);
+      const nextY = Math.max(0, Math.random() * maxY);
+
+      noBtn.style.left = `${nextX}px`;
+      noBtn.style.top = `${nextY}px`;
+    });
+  </script>
+</body>
+</html>
